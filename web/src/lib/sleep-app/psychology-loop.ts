@@ -83,7 +83,7 @@ export function getCapsuleMorningPrompt(
   if (preset && capsule.label === preset.label) {
     return preset.morningPrompt;
   }
-  return `昨晚留给今早的小确幸已拆封：「${capsule.label}」。醒来放心去享受吧。`;
+  return `昨晚存的「${capsule.label}」到账了，醒来享受吧。`;
 }
 
 /**
@@ -151,7 +151,7 @@ export function computeAdaptiveSleepWindow(
       targetBedtime: safeTarget,
       gentleWindowTime: safeTarget,
       isSteppingStone: false,
-      coachCopy: `今晚按你设定的 ${safeTarget} 慢慢收尾就好`,
+      coachCopy: `今晚按设定的 ${safeTarget} 慢慢收尾就好`,
       recentShiftMinutes: 0,
       recentMedianBedtime: null,
     };
@@ -166,7 +166,7 @@ export function computeAdaptiveSleepWindow(
       targetBedtime: safeTarget,
       gentleWindowTime: safeTarget,
       isSteppingStone: false,
-      coachCopy: `最近常在 ${medianHHmm} 入睡，已经很贴近 ${safeTarget} 目标了`,
+      coachCopy: `最近常在 ${medianHHmm} 入睡，已经很贴近目标了`,
       recentShiftMinutes: 0,
       recentMedianBedtime: medianHHmm,
     };
@@ -181,7 +181,7 @@ export function computeAdaptiveSleepWindow(
     targetBedtime: safeTarget,
     gentleWindowTime,
     isSteppingStone: true,
-    coachCopy: `最近常在 ${medianHHmm} 入睡，今晚 ${gentleWindowTime} 前收尾就算顺势前移一步`,
+    coachCopy: `最近常在 ${medianHHmm} 入睡，今晚 ${gentleWindowTime} 前收尾就算前移一步`,
     recentShiftMinutes: medianMin - gentleMin,
     recentMedianBedtime: medianHHmm,
   };
@@ -222,7 +222,7 @@ export function computePersonalBodyFeelProof(
       totalRatedDays,
       goodHabitFreshPct: null,
       baselineFreshPct: null,
-      summaryLine: `已记下 ${totalRatedDays}/6 晚晨起体感（早收尾与晚睡对照各需至少 2 晚），攒够样本后自动生成你自己的精力对照账本`,
+      summaryLine: `已记 ${totalRatedDays} 晚，攒够 6 晚就能看到你自己的对照`,
       hasEnoughData: false,
       goodHabitCount: goodHabitDays.length,
       goodHabitFreshCount,
@@ -233,15 +233,14 @@ export function computePersonalBodyFeelProof(
 
   let summaryLine: string;
   if (goodHabitFreshPct !== null && baselineFreshPct !== null) {
-    const baseText = `最近 ${totalRatedDays} 天体感对照：早睡或完成收尾次日 ${goodHabitFreshPct}% 清爽（${goodHabitFreshCount}/${goodHabitDays.length}），未完成晚睡次日 ${baselineFreshPct}% 清爽（${baselineFreshCount}/${baselineDays.length}）`;
     summaryLine =
       goodHabitFreshPct > baselineFreshPct
-        ? `${baseText}。`
-        : `${baseText}，也受总睡眠时长影响，继续记着看就好。`;
+        ? `早睡或收尾的次日确实更清爽，身体已经给出答案。`
+        : `两组差距不大，也受总睡眠时长影响，继续记着看。`;
   } else if (goodHabitFreshPct !== null) {
-    summaryLine = `最近记下的 ${totalRatedDays} 天里都有早睡或收尾，次日清爽比例 ${goodHabitFreshPct}%（${goodHabitFreshCount}/${goodHabitDays.length}）。`;
+    summaryLine = `最近记的都有早睡或收尾，次日清爽 ${goodHabitFreshPct}%。`;
   } else {
-    summaryLine = `最近记下的 ${totalRatedDays} 天都偏晚且未收尾，次日清爽比例 ${baselineFreshPct ?? 0}%（${baselineFreshCount}/${baselineDays.length}），下次提前收尾对比看看。`;
+    summaryLine = `最近都睡得晚且没收尾，次日清爽 ${baselineFreshPct ?? 0}%，下次提前收尾对比看看。`;
   }
 
   return {
